@@ -2643,9 +2643,8 @@
     }
 
     .footer-top {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      display: grid;
+      align-items: start;
       gap: 32px;
       margin-bottom: 40px;
       padding-bottom: 40px;
@@ -2687,6 +2686,28 @@
       display: flex;
       gap: 64px;
       flex-wrap: wrap;
+    }
+
+    .footer-track {
+      width: min(100%, 320px);
+      min-height: 260px;
+      justify-self: center;
+    }
+
+    @media (min-width:1000px) {
+      .footer-top {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      }
+
+      .footer-track {
+        justify-self: end;
+      }
+    }
+
+    @media (max-width:999px) {
+      .footer-cols {
+        justify-content: center;
+      }
     }
 
     .footer-inner {
@@ -3784,7 +3805,6 @@
       .footer-cols {
         width: 100%;
         gap: 24px;
-        justify-content: space-between;
       }
 
       .footer-col a {
@@ -4268,6 +4288,9 @@
             <a href="https://www.instagram.com/ghazaems/?hl=en" target="_blank" rel="noopener">Instagram</a>
           </div>
         </div>
+        <div class="footer-track" id="footer-music"
+          data-audio="./assets/some-of-your-love.mp3"
+          data-cover="./assets/footer-record-cover.png"></div>
       </div>
       <div class="footer-inner fade-up">
         <p>I've built this Brick by Brick, not templates</p>
@@ -5766,11 +5789,31 @@
       syncAnimation();
     }
 
+    function initFooterTrack() {
+      const player = document.getElementById("footer-music");
+      const loadPlayer = () => {
+        const script = document.createElement("script");
+        script.src = "./assets/footer-player.js";
+        document.head.append(script);
+      };
+      if (!("IntersectionObserver" in window)) {
+        loadPlayer();
+        return;
+      }
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        loadPlayer();
+      }, { rootMargin: "320px" });
+      observer.observe(player);
+    }
+
     // ---------- INIT ----------
     (async function init() {
       initSplashAuto();
       initHeroWordSwap();
       initHeroAscii();
+      initFooterTrack();
       initSmoothAnchorNav();
       initPreloader();
       initCursor();

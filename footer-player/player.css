@@ -1,0 +1,14 @@
+@import "tailwindcss" source(none);
+@source "./components/ui/music-player.tsx";
+@source "./mount.tsx";
+@custom-variant dark (&:where(.dark, .dark *));
+
+.record-control {
+  width: min(250px, calc(100% - 58px));
+  aspect-ratio: 1;
+  margin: 24px 42px 0 0;
+}
+
+@media (max-width: 639px) {
+  .record-control { margin-right: 30px; }
+}
